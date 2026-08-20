@@ -18,6 +18,8 @@
 
 ### Bug Fixes
 
+- 🐛 未设置字体颜色时默认跟随系统字体色，适配暗黑模式 [(#109)](https://github.com/asasugar/HPRichText/issues/109)
+
 - 🐛 支持嵌套滚动 [(#110)](https://github.com/asasugar/HPRichText/issues/110)
   ([e5d236b](https://github.com/asasugar/HPRichText/commit/e5d236b4779e77ed6d20623666cf8dc2c193d30f))
 

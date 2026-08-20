@@ -76,7 +76,7 @@ export interface FancyTextAreaOptions {
   width?: string | number;
   height?: string | number;
   fontSize?: string | number;
-  fontColor?: Color;
+  fontColor?: ResourceColor;
   backgroundColor?: Color | number | string | ResourceColor;
 }
 

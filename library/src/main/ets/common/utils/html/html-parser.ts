@@ -13,6 +13,7 @@ import type {
   SimpleNode
 } from '../../types/htmlParser';
 import { excludeExtendsParentArtUIStyle, parseStyle, parseToArtUI, setHtmlAttributes } from '../css/index';
+import { hasExplicitFontColor } from '../fontColor';
 import { strDiscode, urlToHttpUrl } from './discode';
 import {
   addRootDiv,
@@ -68,7 +69,8 @@ class HTMLParser {
   private baseFontSize: number | Resource = 16;
   private basePixelUnit: PixelUnit = 'vp';
   private basePixelRatio: number | Resource = 1;
-  private baseFontColor: string | Resource = '#000000';
+  // Unset until the caller provides a color; #000000 is not a valid default in dark mode.
+  private baseFontColor?: string | Resource;
   private last: string = '';
 
   constructor(
@@ -86,7 +88,9 @@ class HTMLParser {
     baseFontSize && (this.baseFontSize = baseFontSize);
     basePixelUnit && (this.basePixelUnit = basePixelUnit);
     basePixelRatio && (this.basePixelRatio = basePixelRatio);
-    baseFontColor && (this.baseFontColor = baseFontColor);
+    if (hasExplicitFontColor(baseFontColor)) {
+      this.baseFontColor = baseFontColor;
+    }
     content && (this.html = content);
   }
 
@@ -206,7 +210,7 @@ class HTMLParser {
 
     // 子节点继承父节点样式(需要排除不需要继承的样式)
     let htmlStyles = {};
-    htmlStyles = setHtmlAttributes(this.baseFontSize as number, this.baseFontColor as string, node.tag);
+    htmlStyles = setHtmlAttributes(this.baseFontSize as number, this.baseFontColor, node.tag);
 
     // 整合父标签过滤之后的标签默认样式+可继承样式+自身style样式【顺序很重要】
     node.artUIStyleObject =

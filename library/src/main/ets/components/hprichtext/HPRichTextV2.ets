@@ -19,7 +19,7 @@ import {
   textInputBuilder,
   videoBuilder
 } from './builder/index';
-import { _isNeedRenderText, _setDefaultArtUI, getRandomKey } from './common';
+import { _isNeedRenderText, _setDefaultArtUI, getRandomKey, withResolvedFontColor } from './common';
 
 @ComponentV2
 export struct HPRichTextV2 {
@@ -28,7 +28,7 @@ export struct HPRichTextV2 {
 
   @Computed
   get htmlJson(): HtmlParserResult {
-    const htmlParser = new HTMLParser(this.richTextModel.richTextOption);
+    const htmlParser = new HTMLParser(withResolvedFontColor(this.richTextModel.richTextOption));
     const htmlJson = htmlParser.html2json();
     // console.log('转化之后的html', JSON.stringify?.(htmlJson.nodes));
     return htmlJson;
@@ -177,7 +177,7 @@ function fancyText($$: FancyTextOptions = {}) {
   .decoration($$.decoration)
   .lineHeight($$.lineHeight)
   .letterSpacing($$.letterSpacing)
-  .fontColor($$.fontColor)
+  .fontColor($$.fontColor ?? $r('sys.color.font_primary'))
   .fontSize($$.fontSize)
   .fontWeight($$.fontWeight)
   .fontFamily($$.fontFamily)

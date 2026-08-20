@@ -11,7 +11,10 @@ export function textInputBuilder(item: NodeInfo) {
 }
 
 @Extend(TextInput)
-function fancyTextInput($$: FancyTextInputOptions = { fontSize: 14, fontColor: Color.Black }, attrs: Attr = {}) {
+function fancyTextInput($$: FancyTextInputOptions = {
+  fontSize: 14,
+  fontColor: $r('sys.color.font_primary')
+}, attrs: Attr = {}) {
   .width($$.width)
   .height($$.height)
   .type(
@@ -24,7 +27,7 @@ function fancyTextInput($$: FancyTextInputOptions = { fontSize: 14, fontColor: C
   .placeholderColor(Color?.Grey)
   .placeholderFont({ size: 14, weight: 400 })
   .fontSize($$.fontSize)
-  .fontColor($$.fontColor)
+  .fontColor($$.fontColor ?? $r('sys.color.font_primary'))
   .maxLength(attrs.maxlength)
   .inputFilter(attrs.pattern, (e) => {
     // console.log(JSON.stringify(e))

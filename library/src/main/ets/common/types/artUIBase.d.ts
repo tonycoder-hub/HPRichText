@@ -1,9 +1,9 @@
 import { Color, FontWeight } from './artUIEnum';
 
-export type ResourceColor = Color | number | string;
+export type ResourceColor = Color | number | string | Resource;
 
 export interface FontAttr {
-  fontColor?: Color;
+  fontColor?: ResourceColor;
   fontSize?: string | number;
   fontStyle?: 0 | 1;
   fontWeight?: FontWeight;

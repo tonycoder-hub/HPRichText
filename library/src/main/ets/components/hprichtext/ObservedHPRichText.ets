@@ -15,7 +15,7 @@ import {
   textInputBuilder,
   videoBuilder
 } from './builder/index';
-import { _isNeedRenderText, _setDefaultArtUI, getRandomKey } from './common';
+import { _isNeedRenderText, _setDefaultArtUI, getRandomKey, withResolvedFontColor } from './common';
 
 @Component
 export struct ObservedHPRichText {
@@ -122,8 +122,9 @@ export struct ObservedHPRichText {
 
   // 监听到richTextOption参数变化则重新触发 HTML转化函数
   onUpdateRichTextOption() {
-    const htmlParser = new HTMLParser(this.observedRichTextOption);
-    this.defaultArtUI = _setDefaultArtUI(this.observedRichTextOption); // 生成默认样式
+    const richTextOption = withResolvedFontColor(this.observedRichTextOption);
+    const htmlParser = new HTMLParser(richTextOption);
+    this.defaultArtUI = _setDefaultArtUI(richTextOption); // 生成默认样式，未设置颜色时跟随系统主题
     this.htmlJson = htmlParser.html2json();
     // console.log('转化之后的html', JSON.stringify?.(this.htmlJson.nodes));
   }
@@ -168,7 +169,7 @@ function fancyText($$: FancyTextOptions = {}) {
   .decoration($$.decoration)
   .lineHeight($$.lineHeight)
   .letterSpacing($$.letterSpacing)
-  .fontColor($$.fontColor)
+  .fontColor($$.fontColor ?? $r('sys.color.font_primary'))
   .fontSize($$.fontSize)
   .fontWeight($$.fontWeight)
   .fontFamily($$.fontFamily)

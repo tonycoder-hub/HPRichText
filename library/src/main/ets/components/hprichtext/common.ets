@@ -1,4 +1,5 @@
 import type { NodeInfo } from '../../common/types/htmlParser';
+import type { Resource } from '../../common/types/artUIBase';
 import type {
   FancySpanOptions,
   LinkPressMethod,
@@ -7,6 +8,24 @@ import type {
   RichTextOption
 } from './index';
 import { assign } from '../../common/utils/helperful';
+import { resolveBaseFontColor } from '../../common/utils/fontColor';
+
+/**
+ * System primary font color. Follows light/dark mode instead of hardcoded black.
+ */
+export function getSystemFontPrimary(): Resource {
+  return $r('sys.color.font_primary');
+}
+
+/**
+ * Fill in the theme font color when the caller did not set baseFontColor.
+ * Does not mutate the original option object.
+ */
+export function withResolvedFontColor(richTextOption: RichTextOption): RichTextOption {
+  return assign({}, richTextOption, {
+    baseFontColor: resolveBaseFontColor(richTextOption.baseFontColor, getSystemFontPrimary())
+  }) as RichTextOption;
+}
 
 /**
  * @description: 判断是否需要包裹 Text 标签
@@ -45,7 +64,7 @@ export function _setDefaultArtUI(richTextOption: RichTextOption) {
   return {
     fontSize: `${parseInt(String(richTextOption?.baseFontSize ?? 16), 10) *
       (richTextOption.basePixelRatio as number ?? 1)}${richTextOption.basePixelUnit ?? 'vp'}`,
-    fontColor: richTextOption.baseFontColor ?? '#000000'
+    fontColor: resolveBaseFontColor(richTextOption.baseFontColor, getSystemFontPrimary())
   } as FancySpanOptions
 }
 

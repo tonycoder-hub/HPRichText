@@ -1,4 +1,5 @@
 import { Color, FontStyle, FontWeight, TextAlign, TextDecorationType, Visibility } from '../../types/artUIEnum';
+import type { Resource } from '../../types/artUIBase';
 import type { HeadingStyle, SpecialStyles } from '../../types/consants';
 import type { ArtStyleObject, NodeInfo, StyleObject } from '../../types/htmlParser';
 import { attrEnums, attrsMap, specialAttrsMap } from './constants';
@@ -162,7 +163,7 @@ export function excludeExtendsParentArtUIStyle(style?: ArtStyleObject, node?: No
  * @param {string} tagName 标签
  * @returns {*}
  */
-export function setHtmlAttributes(baseFontSize: number, baseFontColor: string, tagName?: string,) {
+export function setHtmlAttributes(baseFontSize: number, baseFontColor?: string | Resource, tagName?: string,) {
   if (!tagName) {
     return {};
   }
@@ -187,10 +188,10 @@ export function parseStyle(styleStr: string): StyleObject {
 /**
  * @description: 定义标题标签和对应的样式映射对象
  * @param {number} baseFontSize 基准字体大小
- * @param {string} baseFontColor 基准字体色值
+ * @param {string | Resource} baseFontColor 基准字体色值，未设置时跟随系统主题
  * @returns {*} HeadingStyle
  */
-export function headingStyles(baseFontSize: number, baseFontColor: string): HeadingStyle {
+export function headingStyles(baseFontSize: number, baseFontColor?: string | Resource): HeadingStyle {
   const baseStyles: HeadingStyle = {
     h1: {
       fontWeight: FontWeight.Bold,
@@ -237,7 +238,7 @@ export function headingStyles(baseFontSize: number, baseFontColor: string): Head
  * @param {number} baseFontSize 基准字体大小
  * @returns {*} SpecialStyles
  */
-export function specialStyles(baseFontSize: number, baseFontColor: string): SpecialStyles {
+export function specialStyles(baseFontSize: number, baseFontColor?: string | Resource): SpecialStyles {
   const baseStyles: SpecialStyles = {
     b: { fontWeight: FontWeight.Bold, fontColor: baseFontColor, fontSize: baseFontSize },
     strong: { fontWeight: FontWeight.Bold, fontColor: baseFontColor, fontSize: baseFontSize },
