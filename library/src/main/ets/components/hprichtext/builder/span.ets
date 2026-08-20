@@ -66,7 +66,7 @@ export function spanBuilder($$: TextBuilderOptions, install: SpanBuilderInstall)
 
 @Extend(Span)
 function fancySpan($$: FancySpanOptions = {}) {
-  .fontColor($$.fontColor)
+  .fontColor($$.fontColor ?? $r('sys.color.font_primary'))
   .fontSize($$.fontSize)
   .fontStyle($$.fontStyle)
   .fontWeight($$.fontWeight)

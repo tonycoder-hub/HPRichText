@@ -16,6 +16,6 @@ function fancyTextArea($$: FancyTextAreaOptions = {}) {
   .height($$.height)
   .placeholderFont({ size: 16, weight: 400 })
   .fontSize($$.fontSize)
-  .fontColor($$.fontColor)
+  .fontColor($$.fontColor ?? $r('sys.color.font_primary'))
   .backgroundColor($$.backgroundColor)
 }

@@ -1,9 +1,10 @@
 import { BorderStyle, Color, FontStyle, TextAlign, TextDecorationType, TextOverflow, Visibility } from './artUIEnum';
+import type { Resource } from './artUIBase';
 
 export type AttrsMap = Record<string, string | Record<string, string[]>>;
 
 export interface BaseFontAttrs {
-  fontColor: string;
+  fontColor: string | Resource;
   fontSize: number | string;
 }
 

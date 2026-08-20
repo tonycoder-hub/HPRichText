@@ -52,3 +52,5 @@ export * from './src/main/ets/common/types/artUIEnum';
 
 // 导出方法
 export * from './src/main/ets/common/utils/css/index';
+
+export { hasExplicitFontColor, resolveBaseFontColor } from './src/main/ets/common/utils/fontColor';
